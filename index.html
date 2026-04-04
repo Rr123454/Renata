@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RENATA iGEM | Invest in Next-Gen Bioinnovation</title>
+    <meta
+      name="description"
+      content="RENATA iGEM is building scalable biosolutions for real-world impact. Explore traction, milestones, and investor opportunities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header glass">
+      <a class="brand" href="#top">RENATA iGEM</a>
+      <nav>
+        <a href="#traction">Traction</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Book Investor Call</a>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow">iGEM 2026 • Synthetic Biology Venture Studio</p>
+          <h1>
+            Building the future of <span>bio-based climate resilience</span>
+          </h1>
+          <p class="lead">
+            RENATA is transforming iGEM research into fundable biotech outcomes:
+            validated experiments, strategic partnerships, and a clear path from
+            lab discovery to market deployment.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Schedule a Pitch</a>
+            <a class="btn btn-outline" href="#traction">View Metrics</a>
+          </div>
+          <div class="mini-stats">
+            <article>
+              <h3>$1.2M</h3>
+              <p>Capital target for pilot phase</p>
+            </article>
+            <article>
+              <h3>8</h3>
+              <p>Validated lab milestones</p>
+            </article>
+            <article>
+              <h3>3</h3>
+              <p>Industry collaborators engaged</p>
+            </article>
+          </div>
+        </div>
+        <div class="hero-visual glass">
+          <canvas id="tractionChart" aria-label="Funding and milestone growth chart"></canvas>
+        </div>
+      </section>
+
+      <section id="traction" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Investor Snapshot</p>
+          <h2>Signals that RENATA is execution-ready</h2>
+        </div>
+        <div class="cards">
+          <article class="card glass">
+            <h3>Problem-Market Fit</h3>
+            <p>
+              We target high-cost climate adaptation pain points with engineered
+              biological pathways built for measurable downstream value.
+            </p>
+          </article>
+          <article class="card glass">
+            <h3>Technical De-Risking</h3>
+            <p>
+              Iterative prototype cycles, reproducible bench data, and a phased
+              scale-up strategy reduce scientific and operational uncertainty.
+            </p>
+          </article>
+          <article class="card glass">
+            <h3>Commercial Pathway</h3>
+            <p>
+              Customer discovery and partnership discussions shape our go-to-market
+              plan and early pilot opportunities.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="integrations" class="section alt">
+        <div class="section-heading">
+          <p class="eyebrow">Integrated Investor Workflow</p>
+          <h2>Built with modern collaboration and reporting hooks</h2>
+        </div>
+        <div class="integration-grid">
+          <article class="integration glass">
+            <h3>Deal Room Sync</h3>
+            <p>Connect Airtable/Notion to auto-refresh milestones and KPIs.</p>
+          </article>
+          <article class="integration glass">
+            <h3>CRM Integration</h3>
+            <p>Push investor inquiries directly into HubSpot or Salesforce.</p>
+          </article>
+          <article class="integration glass">
+            <h3>Calendar + Calls</h3>
+            <p>One-click scheduling with Google Calendar and Zoom integrations.</p>
+          </article>
+          <article class="integration glass">
+            <h3>Automated Updates</h3>
+            <p>Send monthly reports via Mailchimp and Slack webhook channels.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">18-Month Plan</p>
+          <h2>Capital deployment timeline</h2>
+        </div>
+        <ol class="timeline">
+          <li><span>Q2 2026:</span> Complete pilot-optimized prototype and validation package.</li>
+          <li><span>Q3 2026:</span> Launch partner-backed field pilot with shared analytics.</li>
+          <li><span>Q4 2026:</span> Expand process engineering and regulatory readiness.</li>
+          <li><span>Q1 2027:</span> Prepare commercialization roadmap and follow-on raise.</li>
+        </ol>
+      </section>
+
+      <section id="contact" class="section alt contact">
+        <div>
+          <p class="eyebrow">Get Involved</p>
+          <h2>Invest in RENATA's next phase</h2>
+          <p>
+            We are currently opening strategic conversations with angel investors,
+            biotech funds, and mission-aligned venture partners.
+          </p>
+        </div>
+        <form class="glass" action="mailto:invest@renata-igem.org" method="post" enctype="text/plain">
+          <label>
+            Name
+            <input type="text" name="name" placeholder="Your full name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@fund.com" required />
+          </label>
+          <label>
+            Investor Type
+            <select name="type">
+              <option>Angel Investor</option>
+              <option>VC / Fund</option>
+              <option>Corporate Partner</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" placeholder="Tell us what you are interested in."></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Request Investor Deck</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 RENATA iGEM. Designed for investor engagement.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
