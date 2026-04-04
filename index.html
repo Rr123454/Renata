@@ -1,177 +1,851 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RENATA iGEM | Invest in Next-Gen Bioinnovation</title>
-    <meta
-      name="description"
-      content="RENATA iGEM is building scalable biosolutions for real-world impact. Explore traction, milestones, and investor opportunities."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="site-header glass">
-      <a class="brand" href="#top">RENATA iGEM</a>
-      <nav>
-        <a href="#traction">Traction</a>
-        <a href="#integrations">Integrations</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="btn btn-primary" href="#contact">Book Investor Call</a>
-    </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iGEM Team — Synthetic Biology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <main id="top">
-      <section class="hero section">
-        <div class="hero-copy">
-          <p class="eyebrow">iGEM 2026 • Synthetic Biology Venture Studio</p>
-          <h1>
-            Building the future of <span>bio-based climate resilience</span>
-          </h1>
-          <p class="lead">
-            RENATA is transforming iGEM research into fundable biotech outcomes:
-            validated experiments, strategic partnerships, and a clear path from
-            lab discovery to market deployment.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Schedule a Pitch</a>
-            <a class="btn btn-outline" href="#traction">View Metrics</a>
-          </div>
-          <div class="mini-stats">
-            <article>
-              <h3>$1.2M</h3>
-              <p>Capital target for pilot phase</p>
-            </article>
-            <article>
-              <h3>8</h3>
-              <p>Validated lab milestones</p>
-            </article>
-            <article>
-              <h3>3</h3>
-              <p>Industry collaborators engaged</p>
-            </article>
-          </div>
-        </div>
-        <div class="hero-visual glass">
-          <canvas id="tractionChart" aria-label="Funding and milestone growth chart"></canvas>
-        </div>
-      </section>
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1319;
+    --bg3: #111820;
+    --teal: #2de2c4;
+    --teal-dim: rgba(45, 226, 196, 0.15);
+    --teal-border: rgba(45, 226, 196, 0.3);
+    --text: #e8ede8;
+    --text-muted: #7a9180;
+    --text-dim: #3d5247;
+    --border: rgba(255,255,255,0.07);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
 
-      <section id="traction" class="section">
-        <div class="section-heading">
-          <p class="eyebrow">Investor Snapshot</p>
-          <h2>Signals that RENATA is execution-ready</h2>
-        </div>
-        <div class="cards">
-          <article class="card glass">
-            <h3>Problem-Market Fit</h3>
-            <p>
-              We target high-cost climate adaptation pain points with engineered
-              biological pathways built for measurable downstream value.
-            </p>
-          </article>
-          <article class="card glass">
-            <h3>Technical De-Risking</h3>
-            <p>
-              Iterative prototype cycles, reproducible bench data, and a phased
-              scale-up strategy reduce scientific and operational uncertainty.
-            </p>
-          </article>
-          <article class="card glass">
-            <h3>Commercial Pathway</h3>
-            <p>
-              Customer discovery and partnership discussions shape our go-to-market
-              plan and early pilot opportunities.
-            </p>
-          </article>
-        </div>
-      </section>
+  html { scroll-behavior: smooth; }
 
-      <section id="integrations" class="section alt">
-        <div class="section-heading">
-          <p class="eyebrow">Integrated Investor Workflow</p>
-          <h2>Built with modern collaboration and reporting hooks</h2>
-        </div>
-        <div class="integration-grid">
-          <article class="integration glass">
-            <h3>Deal Room Sync</h3>
-            <p>Connect Airtable/Notion to auto-refresh milestones and KPIs.</p>
-          </article>
-          <article class="integration glass">
-            <h3>CRM Integration</h3>
-            <p>Push investor inquiries directly into HubSpot or Salesforce.</p>
-          </article>
-          <article class="integration glass">
-            <h3>Calendar + Calls</h3>
-            <p>One-click scheduling with Google Calendar and Zoom integrations.</p>
-          </article>
-          <article class="integration glass">
-            <h3>Automated Updates</h3>
-            <p>Send monthly reports via Mailchimp and Slack webhook channels.</p>
-          </article>
-        </div>
-      </section>
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-      <section id="roadmap" class="section">
-        <div class="section-heading">
-          <p class="eyebrow">18-Month Plan</p>
-          <h2>Capital deployment timeline</h2>
-        </div>
-        <ol class="timeline">
-          <li><span>Q2 2026:</span> Complete pilot-optimized prototype and validation package.</li>
-          <li><span>Q3 2026:</span> Launch partner-backed field pilot with shared analytics.</li>
-          <li><span>Q4 2026:</span> Expand process engineering and regulatory readiness.</li>
-          <li><span>Q1 2027:</span> Prepare commercialization roadmap and follow-on raise.</li>
-        </ol>
-      </section>
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
 
-      <section id="contact" class="section alt contact">
-        <div>
-          <p class="eyebrow">Get Involved</p>
-          <h2>Invest in RENATA's next phase</h2>
-          <p>
-            We are currently opening strategic conversations with angel investors,
-            biotech funds, and mission-aligned venture partners.
-          </p>
-        </div>
-        <form class="glass" action="mailto:invest@renata-igem.org" method="post" enctype="text/plain">
-          <label>
-            Name
-            <input type="text" name="name" placeholder="Your full name" required />
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" placeholder="you@fund.com" required />
-          </label>
-          <label>
-            Investor Type
-            <select name="type">
-              <option>Angel Investor</option>
-              <option>VC / Fund</option>
-              <option>Corporate Partner</option>
-            </select>
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="4" placeholder="Tell us what you are interested in."></textarea>
-          </label>
-          <button class="btn btn-primary" type="submit">Request Investor Deck</button>
-        </form>
-      </section>
-    </main>
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(8, 12, 16, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
 
-    <footer>
-      <p>© 2026 RENATA iGEM. Designed for investor engagement.</p>
-    </footer>
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
-  </body>
+  .nav-logo span { color: var(--text-muted); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+    transform-origin: left;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--text);
+  }
+
+  .nav-links a:hover::after, .nav-links a.active::after {
+    transform: scaleX(1);
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  #page-home {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 2rem;
+    max-width: 820px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-body {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin-bottom: 3.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: var(--teal);
+    color: #060a0d;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--teal-border);
+    color: var(--text);
+  }
+
+  .recruit-banner {
+    position: relative;
+    z-index: 1;
+    padding: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .recruit-card {
+    background: var(--bg2);
+    border: 1px solid var(--teal-border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .recruit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--teal);
+  }
+
+  .recruit-card::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,226,196,0.06) 0%, transparent 70%);
+  }
+
+  .recruit-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-dim);
+    padding: 0.25rem 0.75rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .recruit-info h2 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .recruit-info p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .recruit-coming {
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .recruit-coming .big-label {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .recruit-coming .sub-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .mission-strip {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .mission-tile {
+    background: var(--bg);
+    padding: 2rem;
+  }
+
+  .mission-tile .tile-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .mission-tile h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .mission-tile p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  #page-about,
+  #page-donate {
+    min-height: 100vh;
+    padding: 7rem 3rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .about-header .eyebrow,
+  .donate-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .about-header .eyebrow::before,
+  .donate-eyebrow::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .about-header h1,
+  .donate-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .about-header h1 em,
+  .donate-hero h1 em { font-style: italic; color: var(--teal); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-bottom: 5rem;
+  }
+
+  .about-section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-block h2,
+  .donate-block-info h2 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    line-height: 1.25;
+  }
+
+  .about-block p,
+  .about-coming-soon p,
+  .donate-hero p,
+  .donate-block-info p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .about-coming-soon {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .about-coming-soon .cs-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .donate-hero {
+    max-width: 620px;
+    margin-bottom: 5rem;
+  }
+
+  .donate-coming-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 4rem 3rem;
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .donate-coming-block::before {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,226,196,0.04) 0%, transparent 70%);
+  }
+
+  .donate-block-icon {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .donate-notify {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .donate-notify input {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 220px;
+    outline: none;
+    transition: border-color 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .donate-notify input::placeholder { color: var(--text-dim); }
+  .donate-notify input:focus { border-color: var(--teal-border); }
+
+  .donate-notify button {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    background: var(--teal);
+    color: #060a0d;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .donate-notify button:hover { opacity: 0.85; }
+
+  .donate-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .tier-card {
+    background: var(--bg);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .tier-card .tier-name {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .tier-card .tier-amount {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+
+  .tier-card .tier-desc {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .tier-badge {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid var(--teal-border);
+    padding: 0.2rem 0.6rem;
+    display: inline-block;
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+  }
+
+  footer .footer-logo {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .page { animation: fadeIn 0.35s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .notify-success {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    margin-top: 0.75rem;
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero h1 { font-size: 2.8rem; }
+    .mission-strip { grid-template-columns: 1fr; padding: 0 1.5rem; }
+    .recruit-banner { padding: 1.5rem; }
+    .recruit-card { flex-direction: column; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    #page-about, #page-donate { padding: 7rem 1.5rem 4rem; }
+    .donate-coming-block { flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem; }
+    .donate-tiers { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">iGEM <span>/ Team</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+    <li><a onclick="showPage('about')" data-page="about">About</a></li>
+    <li><a onclick="showPage('donate')" data-page="donate">Donate</a></li>
+  </ul>
+</nav>
+
+<div id="page-home" class="page active">
+  <section class="hero">
+    <p class="hero-eyebrow">iGEM — Synthetic Biology</p>
+    <h1>Engineering biology<br>for a <em>better world.</em></h1>
+    <p class="hero-body">
+      We are a student-led synthetic biology team competing in the International Genetically Engineered Machine (iGEM) competition. Our work sits at the intersection of biomedical engineering, molecular biology, and human-centered design — building solutions that matter.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('about')">Our Mission</button>
+      <button class="btn-ghost" onclick="showPage('donate')">Support Us</button>
+    </div>
+  </section>
+
+  <section class="recruit-banner">
+    <div class="recruit-card">
+      <div class="recruit-info">
+        <span class="recruit-tag">Recruitment 2025</span>
+        <h2>Join our team — applications opening soon.</h2>
+        <p>We're assembling a driven, multidisciplinary team of students passionate about synthetic biology, biomedical engineering, wet lab science, software, and science communication. Stay tuned for our application portal.</p>
+      </div>
+      <div class="recruit-coming">
+        <span class="big-label">Soon</span>
+        <span class="sub-label">Applications opening</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission-strip">
+    <div class="mission-tile">
+      <span class="tile-num">01</span>
+      <h3>Research</h3>
+      <p>Grounded in rigorous science. We design, test, and iterate on novel biological systems with real-world therapeutic and environmental applications.</p>
+    </div>
+    <div class="mission-tile">
+      <span class="tile-num">02</span>
+      <h3>Engineer</h3>
+      <p>From plasmid design to hardware prototyping, our team bridges the gap between biology and engineering — building tools that work in the real world.</p>
+    </div>
+    <div class="mission-tile">
+      <span class="tile-num">03</span>
+      <h3>Impact</h3>
+      <p>Science without impact is incomplete. We embed ethics, outreach, and human practices into every stage of our project development.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">iGEM / Team</span>
+    <p>© 2025 — iGEM Team. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="page-about" class="page">
+  <div class="about-header">
+    <p class="eyebrow">Who We Are</p>
+    <h1>Science with <em>purpose</em> —<br>engineering with care.</h1>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-block">
+      <p class="about-section-label">Our Mission</p>
+      <h2>Harnessing synthetic biology to address real human problems.</h2>
+      <p>iGEM (International Genetically Engineered Machine) challenges student teams to design and build biological systems that tackle pressing global challenges. We are a high-school student team committed to doing exactly that — rigorously and responsibly.</p>
+      <p>Our project sits at the intersection of biomedical engineering and molecular biology. We approach every design decision with scientific integrity, ethical grounding, and a genuine desire to contribute to the world beyond the competition.</p>
+    </div>
+    <div class="about-block">
+      <p class="about-section-label">Our Team</p>
+      <h2>Multidisciplinary. Student-led. Ambitious.</h2>
+      <p>We are a group of up to 20 students spanning wet lab science, computational biology, hardware engineering, human practices, and science communication. Our strength comes from the breadth of disciplines we bring together under one project.</p>
+      <p>Every member contributes meaningfully — from experimental bench work to outreach and education. We believe the best science comes from teams where every voice is heard.</p>
+    </div>
+  </div>
+
+  <div class="about-coming-soon">
+    <span class="cs-label">— More coming soon —</span>
+    <p>Full team profiles, our project overview, lab updates, and a detailed breakdown of our human practices work will be published here as our project develops. Check back regularly — or follow us for updates.</p>
+  </div>
+
+  <footer style="margin-top: 4rem;">
+    <span class="footer-logo">iGEM / Team</span>
+    <p>© 2025 — iGEM Team. All rights reserved.</p>
+  </footer>
+</div>
+
+<div id="page-donate" class="page">
+  <div class="donate-hero">
+    <p class="donate-eyebrow">Support Our Work</p>
+    <h1>Help us<br>do the <em>science</em><br>that matters.</h1>
+    <p>Competing in iGEM requires lab consumables, equipment access, travel, and registration fees. Every dollar contributed directly funds student-led science. Donations open soon.</p>
+  </div>
+
+  <div class="donate-coming-block">
+    <div class="donate-block-icon">❧</div>
+    <div class="donate-block-info">
+      <h2>Donation portal — coming soon.</h2>
+      <p>We're setting up a secure, transparent donation system. All contributions will be itemized and reported publicly on this site so you can see exactly where your support goes — from reagents and lab supplies to conference registration.</p>
+      <p>Leave your email and we'll notify you the moment donations open.</p>
+      <div class="donate-notify">
+        <input type="email" id="notify-email" placeholder="your@email.com">
+        <button onclick="handleNotify()">Notify me</button>
+      </div>
+      <p class="notify-success" id="notify-success">✓ You're on the list — we'll reach out soon.</p>
+    </div>
+  </div>
+
+  <div class="donate-tiers">
+    <div class="tier-card">
+      <span class="tier-name">Supporter</span>
+      <span class="tier-amount">$25+</span>
+      <p class="tier-desc">Covers a set of lab consumables — pipette tips, tubes, reagents — for one week of experiments.</p>
+      <span class="tier-badge">Coming soon</span>
+    </div>
+    <div class="tier-card">
+      <span class="tier-name">Contributor</span>
+      <span class="tier-amount">$100+</span>
+      <p class="tier-desc">Funds a full week of wet lab work, including enzyme kits and gel electrophoresis materials.</p>
+      <span class="tier-badge">Coming soon</span>
+    </div>
+    <div class="tier-card">
+      <span class="tier-name">Sponsor</span>
+      <span class="tier-amount">$500+</span>
+      <p class="tier-desc">Major impact — supports team travel, equipment access, and your name or logo on our project wiki.</p>
+      <span class="tier-badge">Coming soon</span>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-logo">iGEM / Team</span>
+    <p>© 2025 — iGEM Team. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelector('[data-page="' + id + '"]').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function handleNotify() {
+    const email = document.getElementById('notify-email').value.trim();
+    if (!email || !email.includes('@')) return;
+    document.getElementById('notify-success').style.display = 'block';
+    document.getElementById('notify-email').value = '';
+  }
+
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let nodes = [], W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function initNodes(n) {
+    nodes = [];
+    for (let i = 0; i < n; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.5 + 0.5
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const teal = 'rgba(45, 226, 196,';
+
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0) n.x = W; if (n.x > W) n.x = 0;
+      if (n.y < 0) n.y = H; if (n.y > H) n.y = 0;
+    });
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 140) {
+          const alpha = (1 - dist/140) * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = teal + alpha + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    nodes.forEach(n => {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = teal + '0.6)';
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  initNodes(60);
+  draw();
+  window.addEventListener('resize', () => { resize(); initNodes(60); });
+</script>
+</body>
 </html>

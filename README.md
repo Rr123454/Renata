@@ -17,7 +17,7 @@ Open:
 
 ## 2) Deploy to `renata-igem.com`
 
-Because this site is static (`index.html`, `styles.css`, `script.js`), you can deploy it on any static host.
+Because this site is static and self-contained in `index.html`, you can deploy it on any static host.
 
 ---
 
@@ -26,7 +26,7 @@ Because this site is static (`index.html`, `styles.css`, `script.js`), you can d
 ### A1. Upload site
 1. Go to [https://app.netlify.com](https://app.netlify.com).
 2. Click **Add new site** → **Deploy manually**.
-3. Drag and drop this folder (or upload `index.html`, `styles.css`, and `script.js`).
+3. Drag and drop this folder (or upload `index.html`).
 4. Confirm the generated `.netlify.app` URL loads.
 
 ### A2. Connect custom domain
@@ -86,6 +86,6 @@ If using records, set:
 
 ## 4) Common issues
 
-- **Blank styles/scripts**: ensure `styles.css` and `script.js` are deployed in same directory as `index.html`.
-- **Chart not loading**: check outbound CDN access to `https://cdn.jsdelivr.net/npm/chart.js`.
+- **Blank page / missing design**: ensure the full inline `<style>` and `<script>` blocks inside `index.html` are present.
+- **Background animation not loading**: ensure JavaScript is enabled in the browser.
 - **Domain not resolving**: use `dig renata-igem.com` and confirm DNS values match provider requirements.
