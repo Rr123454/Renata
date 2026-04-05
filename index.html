@@ -15,8 +15,11 @@
     --bg2: #0d1319;
     --bg3: #111820;
     --teal: #2de2c4;
+    --teal-glow: rgba(45, 226, 196, 0.35);
     --teal-dim: rgba(45, 226, 196, 0.15);
     --teal-border: rgba(45, 226, 196, 0.3);
+    --accent2: #7b61ff;
+    --accent2-dim: rgba(123, 97, 255, 0.15);
     --text: #e8ede8;
     --text-muted: #7a9180;
     --text-dim: #3d5247;
@@ -36,6 +39,17 @@
     overflow-x: hidden;
   }
 
+  /* Scroll progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--accent2));
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
   #bg-canvas {
     position: fixed;
     top: 0; left: 0;
@@ -45,6 +59,41 @@
     opacity: 0.4;
   }
 
+  /* Ambient glow orbs */
+  .ambient-glow {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(120px);
+    opacity: 0.12;
+  }
+  .glow-1 {
+    width: 600px; height: 600px;
+    background: var(--teal);
+    top: -200px; left: -100px;
+    animation: floatGlow 18s ease-in-out infinite;
+  }
+  .glow-2 {
+    width: 500px; height: 500px;
+    background: var(--accent2);
+    bottom: -150px; right: -100px;
+    animation: floatGlow 22s ease-in-out infinite reverse;
+  }
+  .glow-3 {
+    width: 400px; height: 400px;
+    background: var(--teal);
+    top: 50%; right: 20%;
+    animation: floatGlow 15s ease-in-out infinite 3s;
+    opacity: 0.06;
+  }
+  @keyframes floatGlow {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.1); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+
+  /* Nav */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -56,6 +105,12 @@
     background: rgba(8, 12, 16, 0.85);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(8, 12, 16, 0.95);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
   }
 
   .nav-logo {
@@ -66,8 +121,10 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
+    transition: text-shadow 0.3s;
   }
 
+  .nav-logo:hover { text-shadow: 0 0 20px var(--teal-glow); }
   .nav-logo span { color: var(--text-muted); }
 
   .nav-links {
@@ -93,23 +150,80 @@
     position: absolute;
     bottom: -4px; left: 0; right: 0;
     height: 1px;
-    background: var(--teal);
+    background: linear-gradient(90deg, var(--teal), var(--accent2));
     transform: scaleX(0);
-    transition: transform 0.2s;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: left;
   }
 
-  .nav-links a:hover, .nav-links a.active {
-    color: var(--text);
-  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 
-  .nav-links a:hover::after, .nav-links a.active::after {
-    transform: scaleX(1);
+  /* Mobile hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 110;
   }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 99;
+    background: rgba(8, 12, 16, 0.97);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--mono);
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0.5rem 1rem;
+  }
+  .mobile-menu a:hover { color: var(--teal); }
+
+  /* Pages */
   .page { display: none; }
   .page.active { display: block; }
 
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Hero */
   #page-home {
     position: relative;
     min-height: 100vh;
@@ -137,6 +251,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+    animation: slideInLeft 0.8s ease forwards;
   }
 
   .hero-eyebrow::before {
@@ -144,7 +259,7 @@
     display: block;
     width: 40px;
     height: 1px;
-    background: var(--teal);
+    background: linear-gradient(90deg, var(--teal), transparent);
   }
 
   .hero h1 {
@@ -156,11 +271,17 @@
     color: var(--text);
     margin-bottom: 2rem;
     max-width: 820px;
+    animation: heroFadeIn 1s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
   }
 
   .hero h1 em {
     font-style: italic;
-    color: var(--teal);
+    background: linear-gradient(135deg, var(--teal), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .hero-body {
@@ -171,12 +292,40 @@
     color: var(--text-muted);
     max-width: 540px;
     margin-bottom: 3.5rem;
+    animation: heroFadeIn 1s ease forwards;
+    animation-delay: 0.4s;
+    opacity: 0;
   }
 
   .hero-actions {
     display: flex;
     gap: 1rem;
     align-items: center;
+    animation: heroFadeIn 1s ease forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* DNA helix illustration */
+  .hero-illustration {
+    position: absolute;
+    top: 50%;
+    right: 3rem;
+    transform: translateY(-50%);
+    width: 220px;
+    height: 500px;
+    opacity: 0.15;
+    z-index: 0;
   }
 
   .btn-primary {
@@ -185,15 +334,32 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     padding: 0.85rem 2rem;
-    background: var(--teal);
+    background: linear-gradient(135deg, var(--teal), #1bc5a8);
     color: #060a0d;
     border: none;
     cursor: pointer;
-    transition: opacity 0.2s, transform 0.15s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     font-weight: 500;
+    position: relative;
+    overflow: hidden;
   }
 
-  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--teal), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(45, 226, 196, 0.25);
+  }
+
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
 
   .btn-ghost {
     font-family: var(--mono);
@@ -205,14 +371,16 @@
     color: var(--text-muted);
     border: 1px solid var(--border);
     cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
+    transition: all 0.3s;
   }
 
   .btn-ghost:hover {
     border-color: var(--teal-border);
     color: var(--text);
+    box-shadow: 0 0 20px rgba(45, 226, 196, 0.08);
   }
 
+  /* Recruit banner */
   .recruit-banner {
     position: relative;
     z-index: 1;
@@ -222,7 +390,7 @@
   }
 
   .recruit-card {
-    background: var(--bg2);
+    background: linear-gradient(135deg, var(--bg2), rgba(13, 19, 25, 0.8));
     border: 1px solid var(--teal-border);
     padding: 2.5rem 3rem;
     display: flex;
@@ -231,6 +399,12 @@
     gap: 2rem;
     position: relative;
     overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .recruit-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 40px rgba(45, 226, 196, 0.08), inset 0 0 40px rgba(45, 226, 196, 0.02);
   }
 
   .recruit-card::before {
@@ -238,7 +412,7 @@
     position: absolute;
     top: 0; left: 0;
     width: 3px; height: 100%;
-    background: var(--teal);
+    background: linear-gradient(180deg, var(--teal), var(--accent2));
   }
 
   .recruit-card::after {
@@ -247,7 +421,13 @@
     top: -60px; right: -60px;
     width: 200px; height: 200px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(45,226,196,0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(45,226,196,0.08) 0%, transparent 70%);
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
   }
 
   .recruit-tag {
@@ -260,6 +440,7 @@
     padding: 0.25rem 0.75rem;
     display: inline-block;
     margin-bottom: 1rem;
+    border: 1px solid var(--teal-border);
   }
 
   .recruit-info h2 {
@@ -286,10 +467,19 @@
     font-family: var(--serif);
     font-size: 3rem;
     font-weight: 300;
-    color: var(--text-dim);
+    background: linear-gradient(135deg, var(--teal), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     line-height: 1;
     display: block;
     margin-bottom: 0.5rem;
+    animation: pulseText 3s ease-in-out infinite;
+  }
+
+  @keyframes pulseText {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
   }
 
   .recruit-coming .sub-label {
@@ -300,6 +490,7 @@
     color: var(--text-dim);
   }
 
+  /* Mission strip */
   .mission-strip {
     position: relative;
     z-index: 1;
@@ -314,32 +505,55 @@
 
   .mission-tile {
     background: var(--bg);
-    padding: 2rem;
+    padding: 2.5rem 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mission-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--teal-dim), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .mission-tile:hover::before { opacity: 1; }
+
+  .mission-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
   }
 
   .mission-tile .tile-num {
     font-family: var(--mono);
     font-size: 0.65rem;
     letter-spacing: 0.15em;
-    color: var(--text-dim);
+    color: var(--teal);
     margin-bottom: 1.2rem;
     display: block;
+    position: relative;
   }
 
   .mission-tile h3 {
     font-family: var(--serif);
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: 400;
     color: var(--text);
     margin-bottom: 0.75rem;
+    position: relative;
   }
 
   .mission-tile p {
     font-size: 0.85rem;
     line-height: 1.7;
     color: var(--text-muted);
+    position: relative;
   }
 
+  /* About & Donate pages */
   #page-about,
   #page-donate {
     min-height: 100vh;
@@ -375,7 +589,7 @@
     display: block;
     width: 30px;
     height: 1px;
-    background: var(--teal);
+    background: linear-gradient(90deg, var(--teal), transparent);
   }
 
   .about-header h1,
@@ -388,7 +602,13 @@
   }
 
   .about-header h1 em,
-  .donate-hero h1 em { font-style: italic; color: var(--teal); }
+  .donate-hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--teal), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
   .about-grid {
     display: grid;
@@ -402,8 +622,34 @@
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: var(--teal);
     margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .about-section-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: block;
+    box-shadow: 0 0 10px var(--teal-glow);
+  }
+
+  .about-block {
+    position: relative;
+    padding: 2rem;
+    border: 1px solid transparent;
+    transition: all 0.4s;
+    border-radius: 2px;
+  }
+
+  .about-block:hover {
+    border-color: var(--border);
+    background: rgba(13, 19, 25, 0.5);
   }
 
   .about-block h2,
@@ -427,11 +673,23 @@
   }
 
   .about-coming-soon {
-    background: var(--bg2);
+    background: linear-gradient(135deg, var(--bg2), rgba(17, 24, 32, 0.6));
     border: 1px solid var(--border);
     padding: 3rem;
     text-align: center;
     margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-coming-soon::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
   }
 
   .about-coming-soon .cs-label {
@@ -444,13 +702,14 @@
     display: block;
   }
 
+  /* Donate */
   .donate-hero {
     max-width: 620px;
     margin-bottom: 5rem;
   }
 
   .donate-coming-block {
-    background: var(--bg2);
+    background: linear-gradient(135deg, var(--bg2), rgba(17, 24, 32, 0.6));
     border: 1px solid var(--border);
     padding: 4rem 3rem;
     display: flex;
@@ -459,6 +718,11 @@
     margin-bottom: 3rem;
     position: relative;
     overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .donate-coming-block:hover {
+    border-color: var(--teal-border);
   }
 
   .donate-coming-block::before {
@@ -467,16 +731,30 @@
     bottom: 0; right: 0;
     width: 280px; height: 280px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(45,226,196,0.04) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(45,226,196,0.06) 0%, transparent 70%);
+    animation: floatGlow 12s ease-in-out infinite;
   }
 
   .donate-block-icon {
-    font-family: var(--serif);
-    font-size: 5rem;
-    font-weight: 300;
-    color: var(--text-dim);
+    font-size: 4rem;
     line-height: 1;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--teal-border);
+    border-radius: 50%;
+    background: var(--teal-dim);
+  }
+
+  .donate-block-icon svg {
+    width: 36px;
+    height: 36px;
+    stroke: var(--teal);
+    fill: none;
+    stroke-width: 1.5;
   }
 
   .donate-notify {
@@ -494,12 +772,15 @@
     color: var(--text);
     width: 220px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.3s, box-shadow 0.3s;
     letter-spacing: 0.03em;
   }
 
   .donate-notify input::placeholder { color: var(--text-dim); }
-  .donate-notify input:focus { border-color: var(--teal-border); }
+  .donate-notify input:focus {
+    border-color: var(--teal-border);
+    box-shadow: 0 0 15px rgba(45, 226, 196, 0.1);
+  }
 
   .donate-notify button {
     font-family: var(--mono);
@@ -507,16 +788,20 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     padding: 0.75rem 1.5rem;
-    background: var(--teal);
+    background: linear-gradient(135deg, var(--teal), #1bc5a8);
     color: #060a0d;
     border: none;
     cursor: pointer;
     font-weight: 500;
-    transition: opacity 0.2s;
+    transition: all 0.3s;
   }
 
-  .donate-notify button:hover { opacity: 0.85; }
+  .donate-notify button:hover {
+    box-shadow: 0 4px 20px rgba(45, 226, 196, 0.25);
+    transform: translateY(-1px);
+  }
 
+  /* Tier cards */
   .donate-tiers {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -527,8 +812,29 @@
 
   .tier-card {
     background: var(--bg);
-    padding: 2rem;
+    padding: 2.5rem 2rem;
     position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: left;
+  }
+
+  .tier-card:hover::before { transform: scaleX(1); }
+
+  .tier-card:hover {
+    background: var(--bg2);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
   }
 
   .tier-card .tier-name {
@@ -539,7 +845,10 @@
     color: var(--text-dim);
     margin-bottom: 1rem;
     display: block;
+    transition: color 0.3s;
   }
+
+  .tier-card:hover .tier-name { color: var(--teal); }
 
   .tier-card .tier-amount {
     font-family: var(--serif);
@@ -548,6 +857,14 @@
     color: var(--text);
     margin-bottom: 0.25rem;
     display: block;
+    transition: all 0.3s;
+  }
+
+  .tier-card:hover .tier-amount {
+    background: linear-gradient(135deg, var(--teal), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .tier-card .tier-desc {
@@ -566,8 +883,15 @@
     border: 1px solid var(--teal-border);
     padding: 0.2rem 0.6rem;
     display: inline-block;
+    transition: all 0.3s;
   }
 
+  .tier-card:hover .tier-badge {
+    background: var(--teal-dim);
+    box-shadow: 0 0 12px rgba(45, 226, 196, 0.15);
+  }
+
+  /* Footer */
   footer {
     position: relative;
     z-index: 1;
@@ -593,10 +917,10 @@
     text-transform: uppercase;
   }
 
-  .page { animation: fadeIn 0.35s ease; }
+  .page { animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
@@ -607,34 +931,103 @@
     letter-spacing: 0.08em;
     margin-top: 0.75rem;
     display: none;
+    animation: fadeIn 0.5s ease;
   }
 
+  /* Counter animation for stats */
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--text);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 4rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding-left: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-item {
+    position: relative;
+  }
+
+  .stat-item::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+
+  /* Responsive */
   @media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links { display: none; }
     nav { padding: 1rem 1.5rem; }
     .hero { padding: 6rem 1.5rem 3rem; }
     .hero h1 { font-size: 2.8rem; }
+    .hero-illustration { display: none; }
     .mission-strip { grid-template-columns: 1fr; padding: 0 1.5rem; }
     .recruit-banner { padding: 1.5rem; }
-    .recruit-card { flex-direction: column; }
-    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .recruit-card { flex-direction: column; padding: 2rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-block { padding: 1.5rem; }
     #page-about, #page-donate { padding: 7rem 1.5rem 4rem; }
     .donate-coming-block { flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem; }
     .donate-tiers { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; gap: 2rem; padding-left: 1.5rem; }
     footer { flex-direction: column; gap: 1rem; text-align: center; }
   }
 </style>
 </head>
 <body>
+
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+<div class="ambient-glow glow-3"></div>
+
 <canvas id="bg-canvas"></canvas>
 
-<nav>
+<nav id="main-nav">
   <div class="nav-logo" onclick="showPage('home')">iGEM <span>/ Team</span></div>
   <ul class="nav-links">
     <li><a onclick="showPage('home')" data-page="home" class="active">Home</a></li>
     <li><a onclick="showPage('about')" data-page="about">About</a></li>
     <li><a onclick="showPage('donate')" data-page="donate">Donate</a></li>
   </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
 </nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('home'); toggleMobileMenu();">Home</a>
+  <a onclick="showPage('about'); toggleMobileMenu();">About</a>
+  <a onclick="showPage('donate'); toggleMobileMenu();">Donate</a>
+</div>
 
 <div id="page-home" class="page active">
   <section class="hero">
@@ -644,12 +1037,64 @@
       We are a student-led synthetic biology team competing in the International Genetically Engineered Machine (iGEM) competition. Our work sits at the intersection of biomedical engineering, molecular biology, and human-centered design — building solutions that matter.
     </p>
     <div class="hero-actions">
-      <button class="btn-primary" onclick="showPage('about')">Our Mission</button>
+      <button class="btn-primary" onclick="showPage('about')"><span>Our Mission</span></button>
       <button class="btn-ghost" onclick="showPage('donate')">Support Us</button>
+    </div>
+    <!-- DNA Helix SVG -->
+    <svg class="hero-illustration" viewBox="0 0 120 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dna-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2de2c4" stop-opacity="0.8"/>
+          <stop offset="50%" stop-color="#7b61ff" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#2de2c4" stop-opacity="0.8"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#dna-grad)" fill="none" stroke-width="1.2">
+        <path d="M30,10 Q90,60 30,110 Q-30,160 30,210 Q90,260 30,310 Q-30,360 30,410 Q90,460 30,500" opacity="0.5">
+          <animate attributeName="d" dur="8s" repeatCount="indefinite"
+            values="M30,10 Q90,60 30,110 Q-30,160 30,210 Q90,260 30,310 Q-30,360 30,410 Q90,460 30,500;
+                    M30,10 Q-30,60 30,110 Q90,160 30,210 Q-30,260 30,310 Q90,360 30,410 Q-30,460 30,500;
+                    M30,10 Q90,60 30,110 Q-30,160 30,210 Q90,260 30,310 Q-30,360 30,410 Q90,460 30,500"/>
+        </path>
+        <path d="M90,10 Q30,60 90,110 Q150,160 90,210 Q30,260 90,310 Q150,360 90,410 Q30,460 90,500" opacity="0.5">
+          <animate attributeName="d" dur="8s" repeatCount="indefinite"
+            values="M90,10 Q30,60 90,110 Q150,160 90,210 Q30,260 90,310 Q150,360 90,410 Q30,460 90,500;
+                    M90,10 Q150,60 90,110 Q30,160 90,210 Q150,260 90,310 Q30,360 90,410 Q150,460 90,500;
+                    M90,10 Q30,60 90,110 Q150,160 90,210 Q30,260 90,310 Q150,360 90,410 Q30,460 90,500"/>
+        </path>
+        <!-- Rungs -->
+        <line x1="45" y1="55" x2="75" y2="55" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite"/></line>
+        <line x1="35" y1="110" x2="85" y2="110" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite" begin="0.5s"/></line>
+        <line x1="45" y1="160" x2="75" y2="160" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite" begin="1s"/></line>
+        <line x1="35" y1="210" x2="85" y2="210" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite" begin="1.5s"/></line>
+        <line x1="45" y1="260" x2="75" y2="260" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite" begin="2s"/></line>
+        <line x1="35" y1="310" x2="85" y2="310" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite" begin="2.5s"/></line>
+        <line x1="45" y1="360" x2="75" y2="360" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite" begin="3s"/></line>
+        <line x1="35" y1="410" x2="85" y2="410" opacity="0.3"><animate attributeName="opacity" dur="4s" values="0.3;0.6;0.3" repeatCount="indefinite" begin="3.5s"/></line>
+      </g>
+    </svg>
+  </section>
+
+  <section class="stats-row reveal">
+    <div class="stat-item">
+      <span class="stat-number" data-target="20">0</span>
+      <span class="stat-label">Team Members</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="5">0</span>
+      <span class="stat-label">Disciplines</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="1">0</span>
+      <span class="stat-label">Big Mission</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="2025">0</span>
+      <span class="stat-label">Competition Year</span>
     </div>
   </section>
 
-  <section class="recruit-banner">
+  <section class="recruit-banner reveal">
     <div class="recruit-card">
       <div class="recruit-info">
         <span class="recruit-tag">Recruitment 2025</span>
@@ -664,17 +1109,17 @@
   </section>
 
   <section class="mission-strip">
-    <div class="mission-tile">
+    <div class="mission-tile reveal">
       <span class="tile-num">01</span>
       <h3>Research</h3>
       <p>Grounded in rigorous science. We design, test, and iterate on novel biological systems with real-world therapeutic and environmental applications.</p>
     </div>
-    <div class="mission-tile">
+    <div class="mission-tile reveal reveal-delay-1">
       <span class="tile-num">02</span>
       <h3>Engineer</h3>
       <p>From plasmid design to hardware prototyping, our team bridges the gap between biology and engineering — building tools that work in the real world.</p>
     </div>
-    <div class="mission-tile">
+    <div class="mission-tile reveal reveal-delay-2">
       <span class="tile-num">03</span>
       <h3>Impact</h3>
       <p>Science without impact is incomplete. We embed ethics, outreach, and human practices into every stage of our project development.</p>
@@ -683,24 +1128,24 @@
 
   <footer>
     <span class="footer-logo">iGEM / Team</span>
-    <p>© 2025 — iGEM Team. All rights reserved.</p>
+    <p>&copy; 2025 — iGEM Team. All rights reserved.</p>
   </footer>
 </div>
 
 <div id="page-about" class="page">
-  <div class="about-header">
+  <div class="about-header reveal">
     <p class="eyebrow">Who We Are</p>
     <h1>Science with <em>purpose</em> —<br>engineering with care.</h1>
   </div>
 
   <div class="about-grid">
-    <div class="about-block">
+    <div class="about-block reveal">
       <p class="about-section-label">Our Mission</p>
       <h2>Harnessing synthetic biology to address real human problems.</h2>
       <p>iGEM (International Genetically Engineered Machine) challenges student teams to design and build biological systems that tackle pressing global challenges. We are a high-school student team committed to doing exactly that — rigorously and responsibly.</p>
       <p>Our project sits at the intersection of biomedical engineering and molecular biology. We approach every design decision with scientific integrity, ethical grounding, and a genuine desire to contribute to the world beyond the competition.</p>
     </div>
-    <div class="about-block">
+    <div class="about-block reveal reveal-delay-1">
       <p class="about-section-label">Our Team</p>
       <h2>Multidisciplinary. Student-led. Ambitious.</h2>
       <p>We are a group of up to 20 students spanning wet lab science, computational biology, hardware engineering, human practices, and science communication. Our strength comes from the breadth of disciplines we bring together under one project.</p>
@@ -708,26 +1153,30 @@
     </div>
   </div>
 
-  <div class="about-coming-soon">
+  <div class="about-coming-soon reveal">
     <span class="cs-label">— More coming soon —</span>
     <p>Full team profiles, our project overview, lab updates, and a detailed breakdown of our human practices work will be published here as our project develops. Check back regularly — or follow us for updates.</p>
   </div>
 
   <footer style="margin-top: 4rem;">
     <span class="footer-logo">iGEM / Team</span>
-    <p>© 2025 — iGEM Team. All rights reserved.</p>
+    <p>&copy; 2025 — iGEM Team. All rights reserved.</p>
   </footer>
 </div>
 
 <div id="page-donate" class="page">
-  <div class="donate-hero">
+  <div class="donate-hero reveal">
     <p class="donate-eyebrow">Support Our Work</p>
     <h1>Help us<br>do the <em>science</em><br>that matters.</h1>
     <p>Competing in iGEM requires lab consumables, equipment access, travel, and registration fees. Every dollar contributed directly funds student-led science. Donations open soon.</p>
   </div>
 
-  <div class="donate-coming-block">
-    <div class="donate-block-icon">❧</div>
+  <div class="donate-coming-block reveal">
+    <div class="donate-block-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </div>
     <div class="donate-block-info">
       <h2>Donation portal — coming soon.</h2>
       <p>We're setting up a secure, transparent donation system. All contributions will be itemized and reported publicly on this site so you can see exactly where your support goes — from reagents and lab supplies to conference registration.</p>
@@ -736,24 +1185,24 @@
         <input type="email" id="notify-email" placeholder="your@email.com">
         <button onclick="handleNotify()">Notify me</button>
       </div>
-      <p class="notify-success" id="notify-success">✓ You're on the list — we'll reach out soon.</p>
+      <p class="notify-success" id="notify-success">&#10003; You're on the list — we'll reach out soon.</p>
     </div>
   </div>
 
   <div class="donate-tiers">
-    <div class="tier-card">
+    <div class="tier-card reveal">
       <span class="tier-name">Supporter</span>
       <span class="tier-amount">$25+</span>
       <p class="tier-desc">Covers a set of lab consumables — pipette tips, tubes, reagents — for one week of experiments.</p>
       <span class="tier-badge">Coming soon</span>
     </div>
-    <div class="tier-card">
+    <div class="tier-card reveal reveal-delay-1">
       <span class="tier-name">Contributor</span>
       <span class="tier-amount">$100+</span>
       <p class="tier-desc">Funds a full week of wet lab work, including enzyme kits and gel electrophoresis materials.</p>
       <span class="tier-badge">Coming soon</span>
     </div>
-    <div class="tier-card">
+    <div class="tier-card reveal reveal-delay-2">
       <span class="tier-name">Sponsor</span>
       <span class="tier-amount">$500+</span>
       <p class="tier-desc">Major impact — supports team travel, equipment access, and your name or logo on our project wiki.</p>
@@ -763,19 +1212,30 @@
 
   <footer>
     <span class="footer-logo">iGEM / Team</span>
-    <p>© 2025 — iGEM Team. All rights reserved.</p>
+    <p>&copy; 2025 — iGEM Team. All rights reserved.</p>
   </footer>
 </div>
 
 <script>
+  // Page navigation
   function showPage(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
     document.getElementById('page-' + id).classList.add('active');
-    document.querySelector('[data-page="' + id + '"]').classList.add('active');
+    const navLink = document.querySelector('[data-page="' + id + '"]');
+    if (navLink) navLink.classList.add('active');
     window.scrollTo(0, 0);
+    // Retrigger reveal animations for the new page
+    setTimeout(initReveal, 50);
   }
 
+  // Mobile menu
+  function toggleMobileMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // Email notification
   function handleNotify() {
     const email = document.getElementById('notify-email').value.trim();
     if (!email || !email.includes('@')) return;
@@ -783,9 +1243,79 @@
     document.getElementById('notify-email').value = '';
   }
 
+  // Scroll progress bar
+  function updateScrollProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+  }
+
+  // Nav scroll effect
+  function updateNav() {
+    const nav = document.getElementById('main-nav');
+    if (window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+
+  // Scroll reveal
+  function initReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => {
+      // Reset for re-observation
+      if (!el.classList.contains('visible')) {
+        observer.observe(el);
+      } else {
+        // Already visible, re-observe for page switches
+        el.classList.remove('visible');
+        observer.observe(el);
+      }
+    });
+  }
+
+  // Animated counters
+  function animateCounters() {
+    const counters = document.querySelectorAll('.stat-number[data-target]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          const target = parseInt(entry.target.dataset.target);
+          const duration = 1800;
+          const start = performance.now();
+
+          function update(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const ease = 1 - Math.pow(1 - progress, 3);
+            entry.target.textContent = Math.round(target * ease);
+            if (progress < 1) requestAnimationFrame(update);
+          }
+          requestAnimationFrame(update);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    counters.forEach(c => observer.observe(c));
+  }
+
+  // Canvas particle network with mouse interactivity
   const canvas = document.getElementById('bg-canvas');
   const ctx = canvas.getContext('2d');
   let nodes = [], W, H;
+  let mouse = { x: -1000, y: -1000 };
 
   function resize() {
     W = canvas.width = window.innerWidth;
@@ -800,52 +1330,108 @@
         y: Math.random() * H,
         vx: (Math.random() - 0.5) * 0.25,
         vy: (Math.random() - 0.5) * 0.25,
-        r: Math.random() * 1.5 + 0.5
+        r: Math.random() * 1.5 + 0.5,
+        baseR: Math.random() * 1.5 + 0.5
       });
     }
   }
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    const teal = 'rgba(45, 226, 196,';
 
     nodes.forEach(n => {
       n.x += n.vx; n.y += n.vy;
       if (n.x < 0) n.x = W; if (n.x > W) n.x = 0;
       if (n.y < 0) n.y = H; if (n.y > H) n.y = 0;
+
+      // Mouse interaction: repel gently
+      const mdx = n.x - mouse.x;
+      const mdy = n.y - mouse.y;
+      const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (mDist < 180) {
+        const force = (1 - mDist / 180) * 0.5;
+        n.vx += (mdx / mDist) * force * 0.1;
+        n.vy += (mdy / mDist) * force * 0.1;
+        n.r = n.baseR + (1 - mDist / 180) * 2;
+      } else {
+        n.r += (n.baseR - n.r) * 0.05;
+      }
+
+      // Dampen velocity
+      n.vx *= 0.995;
+      n.vy *= 0.995;
     });
 
+    // Draw connections
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const dx = nodes[i].x - nodes[j].x;
         const dy = nodes[i].y - nodes[j].y;
-        const dist = Math.sqrt(dx*dx + dy*dy);
+        const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 140) {
-          const alpha = (1 - dist/140) * 0.25;
+          const alpha = (1 - dist / 140) * 0.25;
           ctx.beginPath();
           ctx.moveTo(nodes[i].x, nodes[i].y);
           ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.strokeStyle = teal + alpha + ')';
+          ctx.strokeStyle = 'rgba(45, 226, 196,' + alpha + ')';
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
       }
     }
 
+    // Draw mouse connections to nearby nodes
+    for (let i = 0; i < nodes.length; i++) {
+      const dx = nodes[i].x - mouse.x;
+      const dy = nodes[i].y - mouse.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 200) {
+        const alpha = (1 - dist / 200) * 0.15;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = 'rgba(123, 97, 255,' + alpha + ')';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+
+    // Draw nodes with glow
     nodes.forEach(n => {
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = teal + '0.6)';
+      ctx.fillStyle = 'rgba(45, 226, 196, 0.6)';
       ctx.fill();
+      if (n.r > n.baseR + 0.5) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r * 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(45, 226, 196, 0.08)';
+        ctx.fill();
+      }
     });
 
     requestAnimationFrame(draw);
   }
 
+  // Event listeners
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  window.addEventListener('scroll', () => {
+    updateScrollProgress();
+    updateNav();
+  });
+
+  // Initialize
   resize();
-  initNodes(60);
+  initNodes(70);
   draw();
-  window.addEventListener('resize', () => { resize(); initNodes(60); });
+  initReveal();
+  animateCounters();
+
+  window.addEventListener('resize', () => { resize(); initNodes(70); });
 </script>
 </body>
 </html>
